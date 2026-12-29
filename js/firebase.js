@@ -24,8 +24,8 @@ const firebaseConfig = {
   appId: "1:176101459617:web:74914c8be44801da6012e0",
   measurementId: "G-K7YXKNF118"
 };
-const auth = getAuth(app_),
-  db = getFirestore(app_);
+const auth = getAuth(app),
+  db = getFirestore(app);
 const get = (k) => localStorage.getItem(KEY + k) || '',
   put = (k, v) => localStorage.setItem(KEY + k, v);
 const status = (t) => {
