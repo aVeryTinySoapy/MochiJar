@@ -52,17 +52,6 @@ function arrange() {
           : wanted.some((w) => (w[0] === '.' ? el.matches(w) : el.dataset.w === w));
     } else if (tab === 'More') {
       show = wanted.includes(el.dataset.w);
-    } else if (tab === 'Paydays' && el.matches('details')) {
-      show = S.cuts[el.dataset.i].paid === (active === 'Paid');
-    } else if (tab === 'Debts' && el.matches('.win')) {
-      const debt = S.debts[el.querySelector('[data-d]').dataset.d];
-      show = set(debt.bal) === (active === 'Debts');
-      const grid = el.querySelector('.grid:last-of-type');
-      const fold = document.createElement('details');
-      fold.className = 'fold';
-      fold.innerHTML = '<summary>Edit or remove</summary>';
-      grid.replaceWith(fold);
-      fold.append(grid);
     }
     el.hidden = !show;
   });

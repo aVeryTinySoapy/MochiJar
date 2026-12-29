@@ -1,0 +1,301 @@
+/* Alignment, colour accents and pop-ups */
+:root {
+  --blue: #4d8ff0;
+  --pink: #e65f9e;
+  --amber: #e59a2f;
+  --mint: #23a98a;
+}
+.grid {
+  align-items: end;
+}
+.grid > *,
+.form > * {
+  min-width: 0;
+  margin: 0;
+}
+input,
+select {
+  height: 44px;
+}
+input[type='checkbox'] {
+  height: 20px;
+}
+textarea {
+  height: auto;
+}
+button {
+  min-height: 44px;
+}
+.row {
+  align-items: center;
+}
+.row > span {
+  flex: 1;
+}
+.row .small {
+  width: 40px;
+  min-height: 36px;
+  padding: 0;
+}
+h2 {
+  margin: 4px 4px 12px;
+}
+.win > .pad {
+  padding: 12px 16px 16px;
+}
+.pad > button,
+.pad > p {
+  margin-top: 10px;
+}
+[data-w='today'] {
+  border-top: 4px solid var(--pink);
+}
+[data-w='next_payday.txt'],
+[data-w='savings.txt'],
+[data-w='goal'] {
+  border-top: 4px solid var(--mint);
+}
+[data-w='this week'],
+[data-w='calendar.txt'] {
+  border-top: 4px solid var(--blue);
+}
+[data-w='reminder.txt'],
+[data-w='handaan.txt'],
+[data-w='receipts.txt'] {
+  border-top: 4px solid var(--amber);
+}
+.card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.card i {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-content: center;
+  font-style: normal;
+  font-size: 22px;
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+}
+.card span > * {
+  display: block;
+}
+.card small {
+  color: var(--mut);
+  font-weight: 400;
+}
+.card em {
+  font-style: normal;
+  color: var(--c);
+  text-align: right;
+}
+.card meter {
+  height: 10px;
+  margin-top: 4px;
+}
+.debt {
+  --c: var(--pink);
+}
+.bill {
+  --c: var(--blue);
+}
+.once {
+  --c: var(--amber);
+}
+.empty {
+  text-align: center;
+  color: var(--mut);
+}
+#app .go,
+#modal .go {
+  width: 100%;
+}
+dialog {
+  width: min(520px, 100%);
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  animation: rise 0.3s ease-out;
+}
+dialog::backdrop {
+  background: rgb(15 8 35/0.6);
+  backdrop-filter: blur(3px);
+}
+@media (min-width: 700px) {
+  dialog {
+    margin: auto;
+    border-radius: 28px;
+  }
+}
+.mhead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  background: var(--bg);
+  font-size: 20px;
+}
+.mhead button {
+  width: 44px;
+  padding: 0;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+#modal > button {
+  width: 100%;
+  margin-top: 10px;
+}
+.danger {
+  color: var(--bad);
+}
+.upload {
+  display: block;
+  margin-top: 10px;
+  padding: 14px;
+  text-align: center;
+  border: 2px dashed var(--amber);
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.upload input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+#shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+#shelf .empty {
+  grid-column: 1/-1;
+}
+#shelf button {
+  padding: 6px;
+  border-radius: 14px;
+}
+#shelf img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  image-rendering: auto;
+}
+.full {
+  display: block;
+  max-width: 100%;
+  margin: auto;
+  image-rendering: auto;
+}
+a.go {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 99px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+nav {
+  align-items: stretch;
+}
+nav button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  height: 58px;
+  margin: 0;
+  padding: 6px 0;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+nav button[aria-current] {
+  transform: none;
+}
+nav img {
+  width: 28px;
+  height: 26px;
+  object-fit: contain;
+}
+/* one centred column on every screen size */
+@media (min-width: 900px) {
+  main {
+    max-width: 640px;
+  }
+  .in {
+    columns: auto;
+  }
+}
+.pad .grid {
+  margin-top: 10px;
+}
+.pad > label + .grid {
+  margin-top: 12px;
+}
+.win .pad button + button,
+.pad > p + button {
+  margin-top: 10px;
+}
+.grid > button {
+  margin-top: 0 !important;
+}
+#app .in > button {
+  width: 100%;
+}
+#fab {
+  right: max(18px, calc(50% - 320px));
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 96px;
+  border-radius: 22px;
+  font-size: 14px;
+}
+.choices i {
+  font-style: normal;
+  font-size: 30px;
+}

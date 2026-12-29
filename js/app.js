@@ -87,7 +87,11 @@ const win = (t, h) =>
 const line = (a, b) =>
   `<div class="row"><span>${a}</span><b class="${String(b)[0] == '−' ? 'neg' : ''}">${b}</b></div>`;
 const sum = (k) => R.rows.reduce((s, r) => s + r[k], 0);
-const saved = () => R.rows.reduce((s, r, i) => s + (S.cuts[i].paid ? r.save : 0), 0);
+const saved = () =>
+  R.rows.reduce(
+    (s, r, i) => s + (S.cuts[i].paid ? (set(S.cuts[i].actual) ? +S.cuts[i].actual : r.save) : 0),
+    0,
+  );
 function home() {
   const next = S.cuts.findIndex((c, i) => !c.paid),
     goal = sum('save'),
@@ -223,37 +227,6 @@ function body(i) {
 <h2>Bills and debts</h2>${hn}<p>Gray numbers are automatic. Type to change one; type 0 to skip it.</p><div class="grid">${S.debts.map((d) => field(esc(d.name), p + 'o.' + d.id, c.o[d.id] ?? '', 'number', r.amt[d.id])).join('')}</div>
 <h2>Pay details</h2><div class="grid">${f('Payday', 'date', 'text')}${f('Note', 'note', 'text')}${f('Gross pay', 'gross')}${f('SSS', 'sss')}${f('PhilHealth', 'ph')}${f('Pag-IBIG', 'pi')}${f('Tax', 'tax')}${f('Late / absent', 'late')}${f('Workdays', 'wd')}${field('Savings (blank = auto)', p + 'save', c.save)}${c.k == 'b' ? f('Bonus kept as extra', 'keep') : ''}</div>`;
 }
-function paydays() {
-  return (
-    S.cuts
-      .map(
-        (c, i) =>
-          `<details data-i="${i}"><summary id="h${i}">${head(i)}</summary><div class="body"></div></details>`,
-      )
-      .join('') + '<button data-a="addcut">Add a payday</button>'
-  );
-}
-function dstat(d) {
-  if (!set(d.bal)) {
-    return line('Planned this year', peso(R.rows.reduce((s, r) => s + r.amt[d.id], 0)));
-  }
-  const plan = R.rows.reduce((s, r) => s + r.amt[d.id], 0),
-    p = R.paid[d.id];
-  return `${d.bal && p >= d.bal ? '<p>🎉 Fully paid!</p>' : ''}<meter max="${d.bal || 1}" value="${p}"></meter>${line('Still owed', peso(Math.round((d.bal - p) * 100) / 100))}${line('Not yet scheduled', peso(Math.round((d.bal - plan) * 100) / 100))}`;
-}
-function debts() {
-  return (
-    '<p>“Still owed” goes down only when you tick a payday as paid.</p>' +
-    S.debts
-      .map((d, i) => {
-        const p = 'debts.' + i + '.';
-        const opt = (v, t) => `<option value="${v}" ${d.when == v ? 'selected' : ''}>${t}</option>`;
-        return `<div class="win"><div class="pad"><b><img class="ico" src="${A.books}" alt="">${esc(d.name)}</b><div data-d="${i}">${dstat(d)}</div><div class="grid">${field('Name', p + 'name', d.name, 'text')}${field('Balance (blank = monthly bill)', p + 'bal', d.bal)}${field('Amount per payday', p + 'rate', d.rate)}${field('Starts at payday no.', p + 'from', d.from)}<label>Pay on<select data-p="${p}when">${opt('all', 'Every payday')}${opt('a', '15th only')}${opt('e', '30th only')}</select></label><label>&nbsp;<button data-a="del" data-i="${i}">Remove</button></label></div></div></div>`;
-      })
-      .join('') +
-    '<button data-a="adddebt">Add a bill or debt</button>'
-  );
-}
 function settings() {
   return (
     win(
@@ -274,7 +247,7 @@ function toast(i) {
       ` <button data-a="unpay" data-i="${i}" style="width:auto;padding:2px 12px">Undo</button>`,
     );
 }
-const views = { Home: home, Paydays: paydays, Debts: debts, Settings: settings };
+const views = { Home: home, Paydays: null, Debts: null, Settings: settings };
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
@@ -324,7 +297,6 @@ app.addEventListener('input', (e) => {
     if (h) h.innerHTML = head(i);
   });
   app.querySelectorAll('[data-t]').forEach((x) => (x.innerHTML = totals(+x.dataset.t)));
-  app.querySelectorAll('[data-d]').forEach((x) => (x.innerHTML = dstat(S.debts[x.dataset.d])));
   app.querySelectorAll('[data-p*=".o."]').forEach((x) => {
     const a = x.dataset.p.split('.');
     x.placeholder = R.rows[a[1]].amt[a[3]];

@@ -1,4 +1,4 @@
-const C = 'mochi-v10';
+const C = 'mochi-v17';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(
@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => {
         c.addAll([
           './',
           'index.html',
-          'style.css',
+          'styles.css',
           'manifest.json',
           'icon-192.png',
           'icon-512.png',
@@ -22,8 +22,10 @@ self.addEventListener('install', (e) => {
           'js/live.js',
           'js/ui.js',
           'js/sections.js',
-          'js/compact.js',
-          'theme.css',
+          'js/modals.js',
+          'js/v3.js',
+          'js/jars.js',
+          'js/motion.js',
           'js/firebase.js',
           'js/calendar.js',
           'assets/idle.png',

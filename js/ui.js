@@ -55,13 +55,7 @@ document.addEventListener(
   (e) => {
     if (e.target.id === 'shade' || e.target.id === 'grip') return openSheet(false);
     const button = e.target.closest('button');
-    if (button?.id === 'fab') {
-      if (tab !== 'Home') {
-        tab = 'Home';
-        render();
-      }
-      return openSheet(true);
-    }
+    if (button?.id === 'fab') return openActions();
     if (button?.dataset.a === 'log' || button?.dataset.m2 === 'zero') {
       setTimeout(() => S.log.length > logCount && openSheet(false));
     }

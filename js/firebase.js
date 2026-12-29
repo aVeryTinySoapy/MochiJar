@@ -14,19 +14,16 @@ import {
   setDoc,
   onSnapshot,
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyD5k2hvtLirF5jVQ6LAqgm1QkASlG61yxo",
-  authDomain: "mochijar-bd4f7.firebaseapp.com",
-  projectId: "mochijar-bd4f7",
-  storageBucket: "mochijar-bd4f7.firebasestorage.app",
-  messagingSenderId: "176101459617",
-  appId: "1:176101459617:web:74914c8be44801da6012e0",
-  measurementId: "G-K7YXKNF118"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app),
-  db = getFirestore(app);
+const app_ = initializeApp({
+  apiKey: 'AIzaSyD5k2hvtLirF5jVQ6LAqgm1QkASlG61yxo',
+  authDomain: 'mochijar-bd4f7.firebaseapp.com',
+  projectId: 'mochijar-bd4f7',
+  storageBucket: 'mochijar-bd4f7.firebasestorage.app',
+  messagingSenderId: '176101459617',
+  appId: '1:176101459617:web:74914c8be44801da6012e0',
+});
+const auth = getAuth(app_),
+  db = getFirestore(app_);
 const get = (k) => localStorage.getItem(KEY + k) || '',
   put = (k, v) => localStorage.setItem(KEY + k, v);
 const status = (t) => {
